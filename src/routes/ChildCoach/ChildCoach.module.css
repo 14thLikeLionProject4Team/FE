@@ -306,7 +306,7 @@
 
 /* ── 하단 입력 바 (탭바 위에 고정) ──────────────────── */
 .inputDock {
-  padding: 8px 16px 0;
+  padding: 10px 16px 12px;
 }
 
 .inputBar {

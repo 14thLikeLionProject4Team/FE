@@ -21,8 +21,9 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  /* 헤더 64px 안에서 위아래 8px 여백만 남긴 최대 크기 */
+  width: 48px;
+  height: 48px;
   overflow: hidden;
   border-radius: var(--radius-pill);
   background: var(--app-tint-strong);

@@ -253,12 +253,12 @@
   font-weight: 700;
 }
 
-/* ── 빠른 답변 ──────────────────────────────────────── */
+/* ── 빠른 답변 (입력 바 바로 위에 붙어서 고정) ──────── */
 .quickReplies {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-top: 4px;
+  padding: 8px 16px 0;
 }
 
 .quickLabel {
@@ -306,7 +306,7 @@
 
 /* ── 하단 입력 바 (탭바 위에 고정) ──────────────────── */
 .inputDock {
-  padding: 10px 16px 12px;
+  padding: 8px 16px 12px;
 }
 
 .inputBar {

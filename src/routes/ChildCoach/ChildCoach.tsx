@@ -99,8 +99,31 @@ export function ChildCoach() {
   }
 
   const name: string = data?.home?.member?.name ?? ''
+  const chips: string[] = data?.starter?.chips ?? []
   const footer = (
     <>
+      {/* 빠른 답변 — 입력 바에 붙여서 같이 고정 */}
+      {chips.length > 0 && (
+        <div className={styles.quickReplies}>
+          <span className={styles.quickLabel}>
+            <img src={quickReplyIcon} width="12.833" height="12.833" alt="" />
+            빠른 답변 선택
+          </span>
+          <div className={styles.quickScroller}>
+            {chips.map((chip, i) => (
+              <button
+                key={chip}
+                type="button"
+                className={i === 0 ? styles.quickChipPrimary : styles.quickChip}
+                disabled={sending}
+                onClick={() => send(chip)}
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className={styles.inputDock}>
         <div className={styles.inputBar}>
           <button type="button" className={styles.attachButton} aria-label="첨부">
@@ -142,7 +165,6 @@ export function ChildCoach() {
   const { starter, home, tip } = data
   const st = home?.settlement
   const shortfall: number = st?.shortfallAmount ?? 0
-  const chips: string[] = starter.chips ?? []
 
   return (
     <PhoneShell header={header} footer={footer}>
@@ -272,29 +294,6 @@ export function ChildCoach() {
             <div className={styles.bubbleGroup}>
               <span className={styles.sender}>단추 코치</span>
               <p className={styles.coachBubble}>생각하는 중...</p>
-            </div>
-          </div>
-        )}
-
-        {/* 빠른 답변 */}
-        {chips.length > 0 && (
-          <div className={styles.quickReplies}>
-            <span className={styles.quickLabel}>
-              <img src={quickReplyIcon} width="12.833" height="12.833" alt="" />
-              빠른 답변 선택
-            </span>
-            <div className={styles.quickScroller}>
-              {chips.map((chip, i) => (
-                <button
-                  key={chip}
-                  type="button"
-                  className={i === 0 ? styles.quickChipPrimary : styles.quickChip}
-                  disabled={sending}
-                  onClick={() => send(chip)}
-                >
-                  {chip}
-                </button>
-              ))}
             </div>
           </div>
         )}
